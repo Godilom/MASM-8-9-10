@@ -1,0 +1,122 @@
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    12/08/26 15:10:24
+lab9.asm						     Page 1 - 1
+
+
+				.586
+				.model flat, stdcall
+				.stack 4096
+
+				ExitProcess PROTO, dwExitCode:DWORD
+				LoadLibraryA PROTO, lpLibFileName:DWORD
+				GetProcAddress PROTO, hModule:DWORD, lpProcName:DWORD
+				FreeLibrary PROTO, hLibModule:DWORD
+				DelBlanks PROTO, pStr:DWORD, newLen:DWORD
+
+				includelib delblanks.lib
+
+ 00000000			.data
+ 00000000 6D 61 6D 61 20	str1     DB 'mama   myla    ramu', 0
+	   20 20 6D 79 6C
+	   61 20 20 20 20
+	   72 61 6D 75 00
+ 00000014 0000000F		len1     DD 15
+ 00000018 79 61 20 20 20	str2     DB 'ya   lyublyu  assembler', 0
+	   6C 79 75 62 6C
+	   79 75 20 20 61
+	   73 73 65 6D 62
+	   6C 65 72 00
+ 00000030 00000013		len2     DD 19
+ 00000034 64 65 6C 62 6C	dllName  DB 'delblanks.dll', 0
+	   61 6E 6B 73 2E
+	   64 6C 6C 00
+ 00000042 44 65 6C 42 6C	funcName DB 'DelBlanks', 0
+	   61 6E 6B 73 00
+ 0000004C 00000000		hLib     DD 0
+ 00000050 00000000		pFunc    DD 0
+ 00000054 00000000		res1     DD 0
+ 00000058 00000000		res2     DD 0
+
+
+ 00000000			.code
+ 00000000			main:
+				  INVOKE DelBlanks, OFFSET str1, len1
+ 00000010  A3 00000054 R	  mov res1, eax
+
+				  INVOKE LoadLibraryA, OFFSET dllName
+ 0000001F  A3 0000004C R	  mov hLib, eax
+ 00000024  83 F8 00		  cmp eax, 0
+ 00000027  74 3B		  je finish
+				  INVOKE GetProcAddress, hLib, OFFSET funcName
+ 00000039  A3 00000050 R	  mov pFunc, eax
+ 0000003E  83 F8 00		  cmp eax, 0
+ 00000041  74 16		  je free_lib
+ 00000043  FF 35 00000030 R	  push len2
+ 00000049  68 00000018 R	  push OFFSET str2
+ 0000004E  FF 15 00000050 R	  call pFunc
+ 00000054  A3 00000058 R	  mov res2, eax
+ 00000059			free_lib:
+				  INVOKE FreeLibrary, hLib
+
+ 00000064			finish:
+ 00000064  A1 00000054 R	  mov eax, res1
+ 00000069  BB 0000000A		  mov ebx, 10
+ 0000006E  F7 E3		  mul ebx
+ 00000070  03 05 00000058 R	  add eax, res2
+				  INVOKE ExitProcess, eax
+				END main
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    12/08/26 15:10:24
+lab9.asm						     Symbols 2 - 1
+
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+FLAT . . . . . . . . . . . . . .	GROUP
+STACK  . . . . . . . . . . . . .	32 Bit	 00001000 Para	  Stack	  'STACK'	 
+_DATA  . . . . . . . . . . . . .	32 Bit	 0000005C Para	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 0000007C Para	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+DelBlanks  . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+ExitProcess  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+FreeLibrary  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+GetProcAddress . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+LoadLibraryA . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000003h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+dllName  . . . . . . . . . . . .	Byte	 00000034 _DATA	
+finish . . . . . . . . . . . . .	L Near	 00000064 _TEXT	
+free_lib . . . . . . . . . . . .	L Near	 00000059 _TEXT	
+funcName . . . . . . . . . . . .	Byte	 00000042 _DATA	
+hLib . . . . . . . . . . . . . .	DWord	 0000004C _DATA	
+len1 . . . . . . . . . . . . . .	DWord	 00000014 _DATA	
+len2 . . . . . . . . . . . . . .	DWord	 00000030 _DATA	
+main . . . . . . . . . . . . . .	L Near	 00000000 _TEXT	Public STDCALL
+pFunc  . . . . . . . . . . . . .	DWord	 00000050 _DATA	
+res1 . . . . . . . . . . . . . .	DWord	 00000054 _DATA	
+res2 . . . . . . . . . . . . . .	DWord	 00000058 _DATA	
+str1 . . . . . . . . . . . . . .	Byte	 00000000 _DATA	
+str2 . . . . . . . . . . . . . .	Byte	 00000018 _DATA	
+
+	   0 Warnings
+	   0 Errors

@@ -1,0 +1,101 @@
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    12/02/26 14:31:07
+lab8.asm						     Page 1 - 1
+
+
+				.586
+				.model flat, stdcall
+				.stack 4096
+
+				ExitProcess PROTO, dwExitCode:DWORD
+				perimeter PROTO C
+
+ 00000000			.data
+ 00000000 00000005		katA1 DD 5
+ 00000004 0000000C		katB1 DD 12
+ 00000008 00000007		katA2 DD 7
+ 0000000C 00000009		katB2 DD 9
+ 00000010 0000000000000000	per1  DQ ?
+ 00000018 0000000000000000	per2  DQ ?
+ 00000020 00000000		res   DD 0
+
+ 00000000			.code
+ 00000000			main:
+ 00000000  FF 35 00000004 R	  push katB1
+ 00000006  FF 35 00000000 R	  push katA1
+ 0000000C  E8 00000000 E	  call perimeter
+ 00000011  83 C4 08		  add esp, 8
+ 00000014  DD 1D 00000010 R	  fstp per1
+
+ 0000001A  FF 35 0000000C R	  push katB2
+ 00000020  FF 35 00000008 R	  push katA2
+ 00000026  E8 00000000 E	  call perimeter
+ 0000002B  83 C4 08		  add esp, 8
+ 0000002E  DD 1D 00000018 R	  fstp per2
+
+ 00000034  BB 00000000		  mov ebx, 0
+ 00000039  DD 05 00000010 R	  fld per1
+ 0000003F  DC 1D 00000018 R	  fcomp per2
+ 00000045  9B DF E0		  fstsw ax
+ 00000048  9E			  sahf
+ 00000049  74 0E		  je  finish
+ 0000004B  77 07		  ja  first
+ 0000004D  BB 00000002		  mov ebx, 2
+ 00000052  EB 05		  jmp finish
+
+ 00000054			first:
+ 00000054  BB 00000001		  mov ebx, 1
+
+ 00000059			finish:
+ 00000059  89 1D 00000020 R	  mov res, ebx
+				  INVOKE ExitProcess, res
+				END main
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    12/02/26 14:31:07
+lab8.asm						     Symbols 2 - 1
+
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+FLAT . . . . . . . . . . . . . .	GROUP
+STACK  . . . . . . . . . . . . .	32 Bit	 00001000 Para	  Stack	  'STACK'	 
+_DATA  . . . . . . . . . . . . .	32 Bit	 00000024 Para	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 0000006A Para	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+ExitProcess  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+perimeter  . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External C
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000003h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+finish . . . . . . . . . . . . .	L Near	 00000059 _TEXT	
+first  . . . . . . . . . . . . .	L Near	 00000054 _TEXT	
+katA1  . . . . . . . . . . . . .	DWord	 00000000 _DATA	
+katA2  . . . . . . . . . . . . .	DWord	 00000008 _DATA	
+katB1  . . . . . . . . . . . . .	DWord	 00000004 _DATA	
+katB2  . . . . . . . . . . . . .	DWord	 0000000C _DATA	
+main . . . . . . . . . . . . . .	L Near	 00000000 _TEXT	Public STDCALL
+per1 . . . . . . . . . . . . . .	QWord	 00000010 _DATA	
+per2 . . . . . . . . . . . . . .	QWord	 00000018 _DATA	
+res  . . . . . . . . . . . . . .	DWord	 00000020 _DATA	
+
+	   0 Warnings
+	   0 Errors

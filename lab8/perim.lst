@@ -1,0 +1,61 @@
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    12/02/26 14:31:07
+perim.asm						     Page 1 - 1
+
+
+				.586
+				.model flat, stdcall
+
+ 00000000			.code
+ 00000000			perimeter PROC C
+ 00000000  55			  push ebp
+ 00000001  8B EC		  mov ebp, esp
+ 00000003  DB 45 08		  fild dword ptr [ebp+8]
+ 00000006  DA 4D 08		  fimul dword ptr [ebp+8]
+ 00000009  DB 45 0C		  fild dword ptr [ebp+12]
+ 0000000C  DA 4D 0C		  fimul dword ptr [ebp+12]
+ 0000000F  DE C1		  faddp st(1), st
+ 00000011  D9 FA		  fsqrt
+ 00000013  DA 45 08		  fiadd dword ptr [ebp+8]
+ 00000016  DA 45 0C		  fiadd dword ptr [ebp+12]
+ 00000019  5D			  pop ebp
+ 0000001A  C3			  ret
+ 0000001B			perimeter ENDP
+				END
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    12/02/26 14:31:07
+perim.asm						     Symbols 2 - 1
+
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+FLAT . . . . . . . . . . . . . .	GROUP
+_DATA  . . . . . . . . . . . . .	32 Bit	 00000000 Para	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 0000001B Para	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+perimeter  . . . . . . . . . . .	P Near	 00000000 _TEXT	Length= 0000001B Public C
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000003h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+
+	   0 Warnings
+	   0 Errors
